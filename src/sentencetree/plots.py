@@ -83,6 +83,16 @@ def main():
     fig.tight_layout()
     fig.savefig("results/scores.png")
 
+    names = {"aux": "has gone", "det": "the bike", "obj": "bought bread", "case": "to a friend", "nsubj": "she likes", "amod": "old bike", "nmod": "cup of tea",
+             "compound": "phone number", "obl": "went to town", "advcl": "left when it rained", "conj": "bread and milk", "appos": "Ann, my sister"}
+    rows = sorted(((v["right"] * 100, f"{k}   ({names[k]})") for k, v in m["by_link"].items() if k in names))
+    fig, ax = plt.subplots(figsize=(8.4, 4))
+    bars = ax.barh([n for _, n in rows], [v for v, _ in rows], color=[ORANGE if v < 70 else BLUE for v, _ in rows], height=0.68)
+    ax.bar_label(bars, fmt="%.0f%%", padding=4)
+    ax.set(xlim=(0, 108), xlabel="Links of this kind with the right head (%)")
+    fig.tight_layout()
+    fig.savefig("results/links.png")
+
 
 if __name__ == "__main__":
     main()
