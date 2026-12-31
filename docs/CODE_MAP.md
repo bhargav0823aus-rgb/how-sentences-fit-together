@@ -36,7 +36,7 @@ The three moves, and the teacher that judges them.
 | [`.__init__()`](../src/sentencetree/moves.py#L16) | Starts with all words in the queue and an empty stack | Every sentence begins here | runs when you create one |
 | [`.done()`](../src/sentencetree/moves.py#L22) | Says whether every word has a head | Tells the parser when to stop | any code that has one |
 | [`.moves()`](../src/sentencetree/moves.py#L25) | Lists the moves that are allowed now | Also makes sure that a sentence has only one main word | any code that has one |
-| [`.do()`](../src/sentencetree/moves.py#L30) | Carries out a move | The only way in which a tree is built | any code that has one |
+| [`.do()`](../src/sentencetree/moves.py#L30) | Carries out a move: shifts a word, or hangs the top word from its head | Trees are only ever changed here, so they always stay valid | any code that has one |
 | [`cost()`](../src/sentencetree/moves.py#L41) | Counts how many correct links a move would make impossible | Can judge any situation, even after mistakes | `best_moves` |
 | [`best_moves()`](../src/sentencetree/moves.py#L60) | Lists the moves that lose the fewest links | The teacher's answer during training | `Parser.build` in parser.py |
 
@@ -66,7 +66,7 @@ Three perceptrons working together.
 | [`.__init__()`](../src/sentencetree/parser.py#L54) | Creates the three perceptrons | One for types, one for the tree, one for link names | runs when you create one |
 | [`.tag()`](../src/sentencetree/parser.py#L57) | Names the type of each word | The tree builder needs the types | `.fit()`, `.parse()` |
 | [`.build()`](../src/sentencetree/parser.py#L68) | Builds the tree move by move | While learning, it also asks the teacher | `.fit()`, `.parse()` |
-| [`.link()`](../src/sentencetree/parser.py#L82) | Names every link | Runs after the tree is finished | `.fit()`, `.parse()` |
+| [`.link()`](../src/sentencetree/parser.py#L82) | Gives every link a name, such as subject or object | Runs last, because the name depends on both words | `.fit()`, `.parse()` |
 | [`.fit()`](../src/sentencetree/parser.py#L92) | Trains the three parts one after another | After the first round, it learns from its own mistakes | any code that has one |
 | [`.parse()`](../src/sentencetree/parser.py#L112) | Runs all three parts on a new sentence | The function you normally use | any code that has one |
 
