@@ -1,4 +1,4 @@
-# How Sentences Fit Together
+# Dependency Parsing Using a Perceptron
 
 Who did what to whom? To answer that, a computer has to know how the words in a sentence depend on each other. This is called **parsing**, and the result is a tree:
 

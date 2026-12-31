@@ -1,5 +1,5 @@
 [project]
-name = "how-sentences-fit-together"
+name = "dependency-parsing-using-perceptron"
 version = "0.1.0"
 description = "A transition-based dependency parser in plain Python"
 requires-python = ">=3.10"
