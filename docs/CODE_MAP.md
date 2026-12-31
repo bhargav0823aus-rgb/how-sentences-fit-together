@@ -35,12 +35,12 @@ The three moves, and the teacher that judges them.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`class State`](../src/sentencetree/moves.py#L15) | A half-finished parse: the queue, the stack and the links so far | Everything the parser knows at one moment | `Parser.build` in parser.py, `main` in plots.py |
+| [`class State`](../src/sentencetree/moves.py#L15) | A half-finished parse: the queue, the stack and the links so far | Everything the parser knows at one moment | `Parser.build` in parser.py, `main` in plots.py, `teacher` in plots.py |
 | [`.__init__()`](../src/sentencetree/moves.py#L16) | Starts with all words in the queue and an empty stack<br>*Takes* `n` | Every sentence begins here | runs when you create one |
-| [`.done()`](../src/sentencetree/moves.py#L22) | Says whether every word has a head | Tells the parser when to stop | `Parser.build` in parser.py, `main` in plots.py |
-| [`.moves()`](../src/sentencetree/moves.py#L25) | Lists the moves that are allowed now | Also makes sure that a sentence has only one main word | `best_moves`, `Parser.build` in parser.py, `main` in plots.py |
-| [`.do()`](../src/sentencetree/moves.py#L30) | Carries out a move: shifts a word, or hangs the top word from its head<br>*Takes* `move` | Trees are only ever changed here, so they always stay valid | `Parser.build` in parser.py, `main` in plots.py |
-| [`cost()`](../src/sentencetree/moves.py#L41) | Counts how many correct links a move would make impossible<br>*Takes* `s`, `move`, `gold` | Can judge any situation, even after mistakes | `best_moves` |
+| [`.done()`](../src/sentencetree/moves.py#L22) | Says whether every word has a head | Tells the parser when to stop | `Parser.build` in parser.py, `main` in plots.py, `still_possible` in plots.py |
+| [`.moves()`](../src/sentencetree/moves.py#L25) | Lists the moves that are allowed now | Also makes sure that a sentence has only one main word | `best_moves`, `Parser.build` in parser.py, `main` in plots.py, `still_possible` in plots.py |
+| [`.do()`](../src/sentencetree/moves.py#L30) | Carries out a move: shifts a word, or hangs the top word from its head<br>*Takes* `move` | Trees are only ever changed here, so they always stay valid | `Parser.build` in parser.py, `main` in plots.py, `still_possible` in plots.py, `teacher` in plots.py |
+| [`cost()`](../src/sentencetree/moves.py#L41) | Counts how many correct links a move would make impossible<br>*Takes* `s`, `move`, `gold` | Can judge any situation, even after mistakes | `best_moves`, `teacher` in plots.py |
 | [`best_moves()`](../src/sentencetree/moves.py#L60) | Lists the moves that lose the fewest links<br>*Takes* `s`, `gold` | The teacher's answer during training | `Parser.build` in parser.py |
 
 ## perceptron.py
@@ -98,8 +98,10 @@ The trees in the README are drawn from what the trained parser really answered, 
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`draw()`](../src/sentencetree/plots.py#L20) | Draws one sentence with an arch for every link<br>*Takes* `ax`, `words`, `heads`, `links`, `marked=()` | Makes the trees easy to read | `main` |
-| [`main()`](../src/sentencetree/plots.py#L43) | Draws the example trees and all charts, and prints a step-by-step table | Produces the pictures in the README | `draw` |
+| [`draw()`](../src/sentencetree/plots.py#L21) | Draws one sentence with an arch for every link<br>*Takes* `ax`, `words`, `heads`, `links`, `marked=()` | Makes the trees easy to read | `main`, `teacher` |
+| [`still_possible()`](../src/sentencetree/plots.py#L44) | Tries every way to go on and returns the words that end up right in the best one<br>*Takes* `s`, `gold` | Slow, but certainly correct, so it can check the quick rule in `cost` | `teacher` |
+| [`teacher()`](../src/sentencetree/plots.py#L56) | Draws which correct links each of the three moves would make impossible<br>*Takes* `path` | Shows how the teacher judges a move | `main` |
+| [`main()`](../src/sentencetree/plots.py#L74) | Draws the example trees and all charts, and prints a step-by-step table | Produces the pictures in the README | `draw` |
 
 ## download.py
 

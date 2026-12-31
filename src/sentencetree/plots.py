@@ -2,6 +2,7 @@
 import json
 import pickle
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import matplotlib
@@ -10,7 +11,7 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from .moves import NAMES, State  # noqa: E402
+from .moves import LEFT, NAMES, RIGHT, SHIFT, State, cost  # noqa: E402
 from .parser import tree_clues  # noqa: E402
 
 BLUE, ORANGE, GREEN, GREY = "#2563a8", "#c2571a", "#2e7d4f", "#8a8a8a"
@@ -40,7 +41,38 @@ def draw(ax, words, heads, links, marked=()):
     ax.axis("off")
 
 
+def still_possible(s, gold):
+    """Tries every way to go on from here, and returns the words that get their correct head in the best one."""
+    if s.done():
+        return {i for i, h in enumerate(s.head) if h == gold[i]}
+    futures = []
+    for move in s.moves():
+        t = deepcopy(s)
+        t.do(move)
+        futures.append(still_possible(t, gold))
+    return max(futures, key=len)
+
+
+def teacher(path):
+    """The same situation three times: which correct links can still be made after each move?"""
+    words, gold = "She likes green tea".split(), [1, 4, 3, 1]
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.2))
+    for ax, move in zip(axes, (LEFT, RIGHT, SHIFT)):
+        s = State(len(words))
+        for m in (SHIFT, LEFT, SHIFT, SHIFT):  # now "likes" and "green" are on the stack, and "tea" comes next
+            s.do(m)
+        price = cost(s, move, gold)
+        s.do(move)
+        lost = set(range(len(words))) - still_possible(s, gold)
+        assert len(lost) == price  # the quick rule and the slow search agree
+        draw(ax, words, gold, ["lost" if i in lost else "" for i in range(len(words))], marked=lost)
+        ax.set_title(f"{NAMES[move]}: " + ("nothing is lost" if not lost else f"{price} correct link{'s' * (price > 1)} lost"), fontsize=12, color=ORANGE if lost else GREEN)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(path)
+
+
 def main():
+    teacher("images/teacher.png")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = pickle.loads(Path("artifacts/parser.pkl").read_bytes())
     words = "My sister gave the old bike to a friend".split()

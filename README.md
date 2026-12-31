@@ -100,6 +100,12 @@ This is easy to get subtly wrong, and I did. My first version ignored the rule t
 
 In the first row, LEFT hangs *green* from *tea*, which is right and costs nothing. RIGHT would hang it from *likes* and lose one correct link. SHIFT would lose two: *green* could no longer reach *tea*, and *tea* could no longer reach *likes*.
 
+Here is that first row as a picture. *She likes green* has been read, and *tea* comes next:
+
+![What each move would make impossible](images/teacher.png)
+
+Blue links can still be made after the move. Orange ones are lost for good, whatever the parser does later.
+
 The second row can only happen after a mistake. *She* should have been linked before *likes* was read, and now that link is lost for good. The teacher does not mind. It only asks what can still be saved, and says: read on.
 
 ## Results
@@ -148,7 +154,7 @@ You eat *with friends*, but the *cheese* is on the pizza. Nothing in the word or
 
 ![Every file and function](docs/code-map.png)
 
-**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 29 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
+**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 31 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
 
 ## Run it
 
