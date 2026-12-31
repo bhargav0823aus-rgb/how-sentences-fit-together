@@ -86,6 +86,12 @@ You eat *with friends*, but the *cheese* is on the pizza. Nothing in the word or
 
 **Some trees are out of reach.** The three moves cannot make links that cross each other. That affects 27 of the 2,077 test sentences, but only 0.1% of the links, so it hardly matters in English. In some languages it matters a lot.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 29 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
