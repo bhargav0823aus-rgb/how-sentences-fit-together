@@ -1,0 +1,233 @@
+{
+  "train_sentences": 12544,
+  "test_sentences": 2077,
+  "test_words": 25094,
+  "train_seconds": 417,
+  "words_per_second": 3043,
+  "test": {
+    "hang each word from the one before": {
+      "heads": 0.1056
+    },
+    "hang each word from the one after": {
+      "heads": 0.2977
+    },
+    "parser": {
+      "heads": 0.8145,
+      "heads_and_links": 0.7633,
+      "word_types": 0.9406,
+      "whole_trees": 0.493
+    },
+    "parser, given perfect word types": {
+      "heads": 0.8582,
+      "heads_and_links": 0.821,
+      "word_types": 1.0,
+      "whole_trees": 0.5479
+    }
+  },
+  "by_distance": {
+    "main word": {
+      "words": 2077,
+      "right": 0.844
+    },
+    "2": {
+      "words": 5428,
+      "right": 0.8556
+    },
+    "1": {
+      "words": 9331,
+      "right": 0.8999
+    },
+    "3 to 5": {
+      "words": 5365,
+      "right": 0.7506
+    },
+    "6 to 10": {
+      "words": 1754,
+      "right": 0.5644
+    },
+    "over 10": {
+      "words": 1139,
+      "right": 0.5514
+    }
+  },
+  "by_link": {
+    "punct": {
+      "words": 3065,
+      "right": 0.7719
+    },
+    "root": {
+      "words": 2077,
+      "right": 0.844
+    },
+    "nsubj": {
+      "words": 2074,
+      "right": 0.8795
+    },
+    "case": {
+      "words": 1969,
+      "right": 0.8989
+    },
+    "det": {
+      "words": 1854,
+      "right": 0.9191
+    },
+    "advmod": {
+      "words": 1324,
+      "right": 0.8369
+    },
+    "nmod": {
+      "words": 1301,
+      "right": 0.7748
+    },
+    "amod": {
+      "words": 1247,
+      "right": 0.85
+    },
+    "obl": {
+      "words": 1159,
+      "right": 0.7135
+    },
+    "obj": {
+      "words": 1153,
+      "right": 0.9167
+    },
+    "compound": {
+      "words": 1064,
+      "right": 0.7321
+    },
+    "aux": {
+      "words": 939,
+      "right": 0.951
+    },
+    "conj": {
+      "words": 861,
+      "right": 0.5784
+    },
+    "cc": {
+      "words": 755,
+      "right": 0.8517
+    },
+    "mark": {
+      "words": 752,
+      "right": 0.8763
+    },
+    "cop": {
+      "words": 584,
+      "right": 0.8716
+    },
+    "acl": {
+      "words": 375,
+      "right": 0.568
+    },
+    "advcl": {
+      "words": 368,
+      "right": 0.6467
+    },
+    "xcomp": {
+      "words": 363,
+      "right": 0.9063
+    },
+    "flat": {
+      "words": 358,
+      "right": 0.743
+    },
+    "list": {
+      "words": 290,
+      "right": 0.4034
+    },
+    "parataxis": {
+      "words": 232,
+      "right": 0.431
+    },
+    "ccomp": {
+      "words": 223,
+      "right": 0.8655
+    },
+    "nummod": {
+      "words": 164,
+      "right": 0.8659
+    },
+    "appos": {
+      "words": 148,
+      "right": 0.5068
+    },
+    "discourse": {
+      "words": 126,
+      "right": 0.7222
+    },
+    "iobj": {
+      "words": 71,
+      "right": 0.9718
+    },
+    "expl": {
+      "words": 68,
+      "right": 0.7941
+    },
+    "fixed": {
+      "words": 64,
+      "right": 0.7969
+    },
+    "csubj": {
+      "words": 25,
+      "right": 0.76
+    },
+    "vocative": {
+      "words": 21,
+      "right": 0.7619
+    },
+    "goeswith": {
+      "words": 15,
+      "right": 0.4
+    },
+    "reparandum": {
+      "words": 4,
+      "right": 0.5
+    },
+    "orphan": {
+      "words": 1,
+      "right": 0.0
+    }
+  },
+  "links_mixed_up": [
+    [
+      "obj",
+      "obl",
+      66
+    ],
+    [
+      "obl",
+      "obj",
+      59
+    ],
+    [
+      "amod",
+      "compound",
+      55
+    ],
+    [
+      "conj",
+      "nmod",
+      49
+    ],
+    [
+      "parataxis",
+      "conj",
+      39
+    ],
+    [
+      "list",
+      "nmod",
+      33
+    ],
+    [
+      "advcl",
+      "conj",
+      30
+    ],
+    [
+      "compound",
+      "amod",
+      28
+    ]
+  ]
+}
